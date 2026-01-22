@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BK - Full-Cycle Developer. React Native, Spring Boot, FastAPI, DevOps & AI Agent Builder.">
+  <meta name="keywords" content="developer, portfolio, react, backend, devops, ai">
+  <meta property="og:title" content="BK - Full-Cycle Developer">
+  <meta property="og:description" content="Full-Cycle Developer specializing in Frontend, Backend, DevOps, and AI Integration">
+  <meta property="og:type" content="website">
+
+  <title>BK - Full-Cycle Developer Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: DM Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style type="text/tailwindcss">
+    body {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes subtleGradient {
+      0%, 100% {
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes slideInFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes flipIn {
+      from {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-20deg);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0);
+      }
+    }
+
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .subtle-gradient {
+      animation: subtleGradient 4s ease-in-out infinite;
+    }
+
+    .slide-in-right {
+      animation: slideInFromRight 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .slide-up {
+      animation: slideUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .scale-fade-in {
+      animation: scaleFadeIn 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .flip-in {
+      animation: flipIn 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .slide-from-left {
+      animation: slideFromLeft 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* Stagger Animation - Improved with 0.15s delay */
+    .stagger-children > * {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .stagger-children > *:nth-child(1) { animation-delay: 0s; }
+    .stagger-children > *:nth-child(2) { animation-delay: 0.15s; }
+    .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-children > *:nth-child(4) { animation-delay: 0.45s; }
+    .stagger-children > *:nth-child(5) { animation-delay: 0.6s; }
+    .stagger-children > *:nth-child(6) { animation-delay: 0.75s; }
+    .stagger-children > *:nth-child(7) { animation-delay: 0.9s; }
+    .stagger-children > *:nth-child(8) { animation-delay: 1.05s; }
+    .stagger-children > *:nth-child(9) { animation-delay: 1.2s; }
+
+    /* Navigation Active State */
+    .nav-link {
+      @apply text-gray-600 hover:text-black transition-colors duration-200 text-sm uppercase tracking-wider;
+    }
+
+    .nav-link.active {
+      @apply text-black font-bold border-b-2 border-black;
+    }
+
+    /* Smooth transitions */
+    a, button {
+      transition: all 0.3s ease;
+    }
+
+    /* Utility Classes */
+    .text-gradient {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Hero Section Gradient Decoration */
+    .gradient-decoration {
+      @apply absolute opacity-30 rounded-full blur-3xl;
+      background: linear-gradient(135deg, rgba(200, 150, 255, 0.3), rgba(150, 200, 255, 0.3));
+      width: 300px;
+      height: 300px;
+      animation: subtleGradient 6s ease-in-out infinite;
+    }
+
+    /* Back to Top Button */
+    #backToTop {
+      @apply fixed bottom-8 right-8 bg-black text-white w-12 h-12 rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 cursor-pointer hover:bg-gray-800 hover:scale-110 z-50;
+    }
+
+    #backToTop.show {
+      @apply opacity-100 visible;
+    }
+
+    /* Card Hover Effects */
+    .card-black {
+      @apply bg-black text-white p-8 rounded-3xl transition-all duration-300 hover:shadow-2xl;
+    }
+
+    .card-white {
+      @apply bg-white border border-gray-200 p-8 rounded-3xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+    }
+
+    .card-black p,
+    .card-white p {
+      @apply text-sm;
+    }
+
+    /* Experience Card - Grid Layout */
+    .experience-card {
+      @apply bg-gray-800 border border-gray-700 rounded-2xl p-6 transition-all duration-300 will-change-transform;
+      @apply hover:bg-gray-700 hover:border-gray-600 hover:-translate-y-2 hover:shadow-2xl;
+    }
+
+    .experience-card-header {
+      @apply flex justify-between items-start mb-4;
+    }
+
+    .experience-icon {
+      @apply bg-gradient-to-br from-gray-700 to-gray-800 text-white w-16 h-16 rounded-xl;
+      @apply flex items-center justify-center shadow-lg;
+    }
+
+    .experience-badge {
+      @apply text-xs text-gray-400 bg-gray-900 px-3 py-1 rounded-full;
+    }
+
+    .experience-title {
+      @apply font-bold text-2xl text-white mb-2;
+    }
+
+    .experience-company {
+      @apply text-gray-400 text-sm mb-4;
+    }
+
+    .experience-tech-stack {
+      @apply flex flex-wrap gap-2 mb-4;
+    }
+
+    .tech-badge {
+      @apply text-xs bg-gray-900 text-gray-300 px-2 py-1 rounded;
+    }
+
+    .experience-description {
+      @apply text-gray-400 text-sm leading-relaxed;
+    }
+
+    /* Old experience-item - kept for compatibility but hidden */
+    .experience-item {
+      @apply bg-white border border-gray-200 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center gap-6 transition-all duration-300 hover:shadow-lg;
+    }
+
+    /* Project Card */
+    .project-card {
+      @apply bg-white border border-gray-200 rounded-3xl overflow-hidden;
+      @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 will-change-transform;
+    }
+
+    .project-image-placeholder {
+      @apply bg-gradient-to-br from-gray-100 to-gray-200 h-64 flex items-center justify-center;
+      @apply transition-transform duration-300;
+    }
+
+    .project-card:hover .project-image-placeholder {
+      @apply scale-105;
+    }
+
+    .project-content {
+      @apply p-6;
+    }
+
+    .project-badge {
+      @apply inline-block bg-black text-white text-xs px-3 py-1 rounded-full mb-3;
+    }
+
+    .project-title {
+      @apply text-3xl font-bold text-black mb-3;
+    }
+
+    .project-description {
+      @apply text-gray-600 leading-relaxed mb-4;
+    }
+
+    .project-tech-tags {
+      @apply flex flex-wrap gap-2 mb-6;
+    }
+
+    .project-tech-tags span {
+      @apply text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded;
+    }
+
+    .project-footer {
+      @apply flex justify-between items-center pt-4 border-t border-gray-100;
+    }
+
+    .project-date {
+      @apply text-sm text-gray-400;
+    }
+
+    .project-link {
+      @apply text-sm font-semibold text-black hover:underline transition-colors;
+    }
+
+    /* Toast Notification */
+    .toast {
+      @apply fixed bottom-8 left-8 bg-black text-white px-6 py-3 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 z-50;
+    }
+
+    .toast.show {
+      @apply opacity-100;
+    }
+
+    /* Focus Styles for Accessibility */
+    a:focus, button:focus {
+      @apply outline-none ring-2 ring-offset-2 ring-black;
+    }
+
+    /* Section Container */
+    .section-container {
+      @apply max-w-4xl mx-auto px-10 md:px-12 py-32 md:py-48;
+    }
+
+    /* Navigation Container - 좌우 여백만, 상하 패딩 없음 */
+    .nav-container {
+      @apply max-w-4xl mx-auto px-10 md:px-12;
+    }
+
+    .section-title {
+      @apply text-5xl md:text-6xl font-bold text-center mb-16 text-black;
+      letter-spacing: 0.12em;
+      line-height: 1.3;
+    }
+
+    .section-subtitle {
+      @apply text-gray-600 text-center mb-24 text-lg;
+    }
+
+    /* Typography Hierarchy - New Classes */
+    .section-title-primary {
+      @apply text-5xl md:text-7xl font-bold text-center mb-20 text-black pt-8;
+      letter-spacing: 0.12em;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .section-title-compact {
+      @apply text-4xl md:text-5xl font-bold text-center mb-16 text-black;
+      letter-spacing: 0.12em;
+      line-height: 1.35;
+    }
+
+    .section-subtitle-large {
+      @apply text-xl md:text-2xl text-gray-600 text-center leading-relaxed;
+    }
+
+    .section-subtitle-compact {
+      @apply text-base md:text-lg text-gray-600 text-center mb-20;
+    }
+
+    /* Hero Section Typography Harmonization */
+    #hero h1 {
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+    }
+
+    #hero h2 {
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .section-title-primary {
+        @apply text-4xl mb-12;
+        font-size: 2.5rem; /* 40px - mobile에서도 충분한 크기 */
+      }
+
+      .section-title-compact {
+        @apply text-3xl mb-10;
+        font-size: 2rem; /* 32px */
+      }
+
+      .section-subtitle-large {
+        @apply text-lg mb-12;
+      }
+
+      .experience-card {
+        @apply p-5;
+      }
+
+      .experience-icon {
+        @apply w-14 h-14 text-2xl;
+      }
+
+      .experience-title {
+        @apply text-xl;
+      }
+
+      .project-title {
+        @apply text-2xl;
+      }
+
+      .project-image-placeholder {
+        @apply h-48;
+      }
+    }
+
+    /* GPU Acceleration for animations */
+    .animated,
+    .experience-card,
+    .project-card,
+    .fade-in-up,
+    .slide-up,
+    .scale-fade-in,
+    .flip-in,
+    .slide-from-left {
+      will-change: transform, opacity;
+    }
+
+    .animated {
+      will-change: auto;
+    }
+
+    /* Accessibility improvements */
+    #experience {
+      @apply bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800;
+    }
+
+    #experience .section-title {
+      @apply text-white;
+    }
+
+    #experience .section-subtitle {
+      @apply text-gray-400;
+    }
+  </style>
+</head>
+<body class="bg-white text-black">
+
+  <!-- Navigation Bar -->
+  <nav class="sticky top-0 bg-white border-b border-gray-200 z-40">
+    <div class="nav-container flex justify-between items-center py-4">
+      <a href="#hero" class="text-2xl font-bold text-black hover:text-gray-700">BK</a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex gap-8 items-center">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#offering" class="nav-link">Offering</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" class="md:hidden text-2xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <div class="nav-container flex flex-col gap-4 py-4">
+        <a href="#hero" class="text-gray-600 hover:text-black transition">Home</a>
+        <a href="#about" class="text-gray-600 hover:text-black transition">About</a>
+        <a href="#offering" class="text-gray-600 hover:text-black transition">Offering</a>
+        <a href="#experience" class="text-gray-600 hover:text-black transition">Experience</a>
+        <a href="#projects" class="text-gray-600 hover:text-black transition">Projects</a>
+        <a href="#contact" class="text-gray-600 hover:text-black transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="bg-white py-32 md:py-48 relative overflow-hidden">
+    <div class="section-container">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="z-10">
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-black mb-2 leading-tight fade-in-up">
+            Hello! I'm BK
+          </h1>
+          <h2 class="text-2xl md:text-3xl font-bold text-black mb-6 fade-in-up" style="animation-delay: 0.1s;">
+            Full-Cycle Developer
+          </h2>
+          <p class="text-gray-600 text-lg mb-6 fade-in-up" style="animation-delay: 0.2s;">
+            React Native · Spring Boot · FastAPI · LangChain | DevOps & AI Agent Builder
+          </p>
+
+          <!-- Key Skills Checklist -->
+          <div class="space-y-3 mb-8 fade-in-up" style="animation-delay: 0.3s;">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-check text-black text-lg"></i>
+              <span class="text-gray-700">Full-stack development (Frontend, Backend, Mobile)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fas fa-check text-black text-lg"></i>
+              <span class="text-gray-700">Cloud infrastructure & DevOps (Kubernetes, Jenkins, ArgoCD)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fas fa-check text-black text-lg"></i>
+              <span class="text-gray-700">AI & LLM integration (OpenAI, LangGraph, LangFlow)</span>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          <a href="#experience" class="inline-block bg-black text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-800 transition-all duration-300 fade-in-up" style="animation-delay: 0.4s;">
+            View My Work →
+          </a>
+        </div>
+
+        <!-- Right Decoration -->
+        <div class="hidden lg:block relative h-96">
+          <div class="gradient-decoration" style="top: 20px; right: 50px;"></div>
+          <div class="gradient-decoration" style="top: 200px; left: 50px; animation-delay: 1s;"></div>
+
+          <!-- Tech Stack Keywords (Subtle Text) -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-90 text-center pointer-events-none">
+            <div class="text-5xl font-bold text-gray-400 leading-tight">
+              <p>React</p>
+              <p>Spring Boot</p>
+              <p>Kubernetes</p>
+              <p>AI Agents</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Black Navigation Bar (Hero Bottom) -->
+  <nav class="bg-black text-white border-t border-gray-800">
+    <div class="nav-container flex justify-between items-center py-4">
+      <div class="flex gap-8 items-center">
+        <a href="#home" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Home</a>
+        <a href="#about" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">About</a>
+        <a href="#offering" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Offering</a>
+        <a href="#experience" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Experience</a>
+        <a href="#projects" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Projects</a>
+        <a href="#contact" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Contact</a>
+      </div>
+      <a href="mailto:kjj@gmail.com" class="text-sm text-gray-400 hover:text-white transition-colors">
+        kjj@gmail.com
+      </a>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <section id="about" class="bg-gray-50">
+    <div class="section-container text-center">
+      <h2 class="section-title-primary fade-in-up">About Me</h2>
+      <p class="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto leading-relaxed fade-in-up" style="animation-delay: 0.2s;">
+        새로운 기술을 빠르게 학습하고, 개발·운영·AI 융합 서비스까지 <span class="font-bold text-black">Full-Cycle로 책임지는</span> 엔지니어입니다.
+        사용자의 요구를 빠르게 이해하고 실현하며, 안정적인 시스템을 구축하는 것을 즐깁니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section Divider -->
+  <div class="w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent max-w-2xl mx-auto my-24"></div>
+
+  <!-- What I'm Offering Section -->
+  <section id="offering" class="bg-white">
+    <div class="section-container">
+      <h2 class="section-title-primary fade-in-up">What I'm Offering</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        <!-- Card 1: Frontend & App (Black) -->
+        <div class="card-black">
+          <div class="text-5xl mb-4">
+            <i class="fas fa-code text-white"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Frontend & App</h3>
+          <p class="text-gray-300">React, React Native, Flutter</p>
+        </div>
+
+        <!-- Card 2: Backend Design (White) -->
+        <div class="card-white">
+          <div class="text-5xl mb-4 text-gray-800">
+            <i class="fas fa-server"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-black">Backend Design</h3>
+          <p class="text-gray-600">Spring Boot, FastAPI, LangChain</p>
+        </div>
+
+        <!-- Card 3: Strategy & DevOps (White) -->
+        <div class="card-white">
+          <div class="text-5xl mb-4 text-gray-800">
+            <i class="fas fa-network-wired"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-black">Strategy & DevOps</h3>
+          <p class="text-gray-600">Kubernetes, Jenkins, ArgoCD, GitOps</p>
+        </div>
+
+        <!-- Card 4: Database & Cache (White) -->
+        <div class="card-white">
+          <div class="text-5xl mb-4 text-gray-800">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-black">Database & Cache</h3>
+          <p class="text-gray-600">MySQL, MariaDB, Redis, PostgreSQL</p>
+        </div>
+
+        <!-- Card 5: AI & LLM Integration (White) -->
+        <div class="card-white">
+          <div class="text-5xl mb-4 text-gray-800">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-black">AI & LLM Integration</h3>
+          <p class="text-gray-600">OpenAI, LangGraph, Langflow, RAG</p>
+        </div>
+
+        <!-- Card 6: Infrastructure (White) -->
+        <div class="card-white">
+          <div class="text-5xl mb-4 text-gray-800">
+            <i class="fas fa-toolbox"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-black">Infrastructure</h3>
+          <p class="text-gray-600">WireGuard VPN, K8s, IoT Projects, Hyper-V</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Divider (Dark) -->
+  <div class="w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent max-w-2xl mx-auto my-24"></div>
+
+  <!-- Experience Section -->
+  <section id="experience" class="bg-gray-900 text-white" aria-label="Work Experience">
+    <div class="section-container">
+      <h2 class="section-title text-white fade-in-up">Experience</h2>
+      <p class="section-subtitle text-gray-400 fade-in-up" style="animation-delay: 0.1s;">
+        Professional journey and key roles
+      </p>
+
+      <!-- Experience Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+
+        <!-- Experience Card 1 -->
+        <div class="experience-card" role="article">
+          <div class="experience-card-header">
+            <div class="experience-icon">
+              <i class="fas fa-briefcase text-3xl"></i>
+            </div>
+            <div class="experience-badge">2025.07 - 2025.12</div>
+          </div>
+          <h3 class="experience-title">Senior Full-Stack Developer</h3>
+          <p class="experience-company">SK materials - Cube Solution</p>
+          <div class="experience-tech-stack">
+            <span class="tech-badge">Spring Boot</span>
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">K8s</span>
+            <span class="tech-badge">Jenkins</span>
+          </div>
+          <p class="experience-description">
+            MSA architecture with Redis messaging, Micro Frontend (MFEA), DevOps pipeline automation
+          </p>
+        </div>
+
+        <!-- Experience Card 2 -->
+        <div class="experience-card" role="article">
+          <div class="experience-card-header">
+            <div class="experience-icon">
+              <i class="fas fa-robot text-3xl"></i>
+            </div>
+            <div class="experience-badge">2025.03 - 2025.06</div>
+          </div>
+          <h3 class="experience-title">AI/ML Engineer</h3>
+          <p class="experience-company">LG CNS</p>
+          <div class="experience-tech-stack">
+            <span class="tech-badge">LangChain</span>
+            <span class="tech-badge">LangGraph</span>
+            <span class="tech-badge">FastAPI</span>
+          </div>
+          <p class="experience-description">
+            AI chatbot development, NLP pipeline design, UX writing and prompt engineering
+          </p>
+        </div>
+
+        <!-- Experience Card 3 -->
+        <div class="experience-card" role="article">
+          <div class="experience-card-header">
+            <div class="experience-icon">
+              <i class="fas fa-mobile-alt text-3xl"></i>
+            </div>
+            <div class="experience-badge">2022.10 - 2025.02</div>
+          </div>
+          <h3 class="experience-title">React Native Developer</h3>
+          <p class="experience-company">Siemens Healthineers</p>
+          <div class="experience-tech-stack">
+            <span class="tech-badge">React Native</span>
+            <span class="tech-badge">iOS</span>
+            <span class="tech-badge">Azure</span>
+          </div>
+          <p class="experience-description">
+            Mobile app development, QR system, CI/CD pipeline and backend integration
+          </p>
+        </div>
+
+        <!-- Experience Card 4 -->
+        <div class="experience-card" role="article">
+          <div class="experience-card-header">
+            <div class="experience-icon">
+              <i class="fas fa-film text-3xl"></i>
+            </div>
+            <div class="experience-badge">2023.08 - 2023.11</div>
+          </div>
+          <h3 class="experience-title">Product Design & AI Engineer</h3>
+          <p class="experience-company">Digital Research Lab</p>
+          <div class="experience-tech-stack">
+            <span class="tech-badge">OpenAI</span>
+            <span class="tech-badge">DALL·E 3</span>
+            <span class="tech-badge">Typecast</span>
+          </div>
+          <p class="experience-description">
+            AI video generation, script generation, image synthesis, data pipeline automation
+          </p>
+        </div>
+
+        <!-- Experience Card 5 -->
+        <div class="experience-card" role="article">
+          <div class="experience-card-header">
+            <div class="experience-icon">
+              <i class="fas fa-cogs text-3xl"></i>
+            </div>
+            <div class="experience-badge">2022.10 - 2025.02</div>
+          </div>
+          <h3 class="experience-title">DevOps Team Manager</h3>
+          <p class="experience-company">Internal Operations</p>
+          <div class="experience-tech-stack">
+            <span class="tech-badge">Hyper-V</span>
+            <span class="tech-badge">Docker</span>
+            <span class="tech-badge">Jenkins</span>
+          </div>
+          <p class="experience-description">
+            Infrastructure management, virtualization, containerization, automation and CI/CD
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="bg-gray-100" aria-label="Featured Projects">
+    <div class="section-container">
+      <h2 class="section-title fade-in-up">Featured Projects</h2>
+      <p class="section-subtitle fade-in-up" style="animation-delay: 0.1s;">
+        Highlighted work and achievements
+      </p>
+
+      <!-- Projects Grid (2 columns) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 stagger-children">
+
+        <!-- Project Card 1 -->
+        <div class="project-card" role="article">
+          <div class="project-image-placeholder">
+            <i class="fas fa-brain text-6xl text-gray-400"></i>
+          </div>
+          <div class="project-content">
+            <span class="project-badge">AI/ML</span>
+            <h3 class="project-title">Marketing AI Agent for LG CNS</h3>
+            <p class="project-description">
+              LangChain-based conversational AI chatbot with custom NLP pipeline for marketing automation. Integrated with Langflow for visual workflow design.
+            </p>
+            <div class="project-tech-tags">
+              <span>LangChain</span>
+              <span>LangGraph</span>
+              <span>FastAPI</span>
+              <span>OpenAI</span>
+            </div>
+            <div class="project-footer">
+              <span class="project-date">2025.03 - 2025.06</span>
+              <a href="#" class="project-link">
+                View Details <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="project-card" role="article">
+          <div class="project-image-placeholder">
+            <i class="fas fa-server text-6xl text-gray-400"></i>
+          </div>
+          <div class="project-content">
+            <span class="project-badge">DevOps</span>
+            <h3 class="project-title">Kubernetes Automation Pipeline</h3>
+            <p class="project-description">
+              Full DevOps automation with Jenkins, ArgoCD, and GitOps workflow. Microservices deployment orchestration across multiple environments.
+            </p>
+            <div class="project-tech-tags">
+              <span>Kubernetes</span>
+              <span>Jenkins</span>
+              <span>ArgoCD</span>
+              <span>GitOps</span>
+            </div>
+            <div class="project-footer">
+              <span class="project-date">2025.07 - 2025.12</span>
+              <a href="#" class="project-link">
+                View Details <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="project-card" role="article">
+          <div class="project-image-placeholder">
+            <i class="fas fa-film text-6xl text-gray-400"></i>
+          </div>
+          <div class="project-content">
+            <span class="project-badge">AI/Video</span>
+            <h3 class="project-title">AI Video Generation Platform</h3>
+            <p class="project-description">
+              Automated video content generation using OpenAI GPT-4 for scripts, DALL·E 3 for images, and Typecast for narration.
+            </p>
+            <div class="project-tech-tags">
+              <span>OpenAI</span>
+              <span>DALL·E 3</span>
+              <span>Typecast</span>
+              <span>Spark</span>
+            </div>
+            <div class="project-footer">
+              <span class="project-date">2023.08 - 2023.11</span>
+              <a href="#" class="project-link">
+                View Details <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 4 -->
+        <div class="project-card" role="article">
+          <div class="project-image-placeholder">
+            <i class="fas fa-mobile-alt text-6xl text-gray-400"></i>
+          </div>
+          <div class="project-content">
+            <span class="project-badge">Mobile</span>
+            <h3 class="project-title">Healthcare Mobile App</h3>
+            <p class="project-description">
+              React Native iOS app with QR-based customer service system. Spring Boot backend with Azure DevOps CI/CD automation.
+            </p>
+            <div class="project-tech-tags">
+              <span>React Native</span>
+              <span>Spring Boot</span>
+              <span>Azure DevOps</span>
+            </div>
+            <div class="project-footer">
+              <span class="project-date">2022.10 - 2025.02</span>
+              <a href="#" class="project-link">
+                View Details <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-gray-50 border-t border-gray-200">
+    <div class="section-container">
+      <h2 class="section-title-compact fade-in-up">Say Hi! Tell me about your idea</h2>
+      <p class="section-subtitle-compact fade-in-up" style="animation-delay: 0.1s;">
+        Have a nice project? Let's work together. Reach out and let's chat.
+      </p>
+
+      <form id="contactForm" class="space-y-6 fade-in-up" style="animation-delay: 0.2s;">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <input
+            type="text"
+            placeholder="Your name"
+            class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+            required
+          >
+          <input
+            type="email"
+            placeholder="Your email"
+            class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+            required
+          >
+        </div>
+
+        <textarea
+          placeholder="Tell me about your project..."
+          rows="6"
+          class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent resize-none"
+        ></textarea>
+
+        <div>
+          <label class="block text-sm font-semibold text-black mb-3">What is your need?</label>
+          <div class="flex flex-wrap gap-3">
+            <label class="flex items-center">
+              <input type="checkbox" name="need" value="Mobile App" class="w-4 h-4">
+              <span class="ml-2 text-gray-700">Mobile App</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="need" value="Website" class="w-4 h-4">
+              <span class="ml-2 text-gray-700">Website</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="need" value="DevOps" class="w-4 h-4">
+              <span class="ml-2 text-gray-700">DevOps</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="need" value="AI/ML" class="w-4 h-4">
+              <span class="ml-2 text-gray-700">AI/ML</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="need" value="Other" class="w-4 h-4">
+              <span class="ml-2 text-gray-700">Other</span>
+            </label>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-black text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 flex items-center justify-center gap-2"
+        >
+          Send Message <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Alternative Contact Info -->
+      <div class="mt-12 p-6 bg-gray-50 rounded-lg text-center fade-in-up" style="animation-delay: 0.3s;">
+        <p class="text-gray-600 mb-3">Or reach out directly:</p>
+        <button
+          id="emailCopy"
+          class="text-2xl font-bold text-black hover:text-gray-700 transition-colors"
+        >
+          kjj@gmail.com
+        </button>
+        <p class="text-sm text-gray-500 mt-2">(Click to copy)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200">
+    <div class="nav-container py-12">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="text-center md:text-left mb-6 md:mb-0">
+          <p class="text-gray-600">&copy; 2026 BK. All rights reserved.</p>
+          <p class="text-sm text-gray-500">Built with Tailwind CSS & vanilla JavaScript</p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex gap-6">
+          <a href="#" title="LinkedIn" class="text-gray-600 hover:text-black transition-colors text-xl">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="#" title="GitHub" class="text-gray-600 hover:text-black transition-colors text-xl">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" title="Twitter" class="text-gray-600 hover:text-black transition-colors text-xl">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" title="Instagram" class="text-gray-600 hover:text-black transition-colors text-xl">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- JavaScript -->
+  <script>
+    // ===== Smooth Scroll Navigation =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          // Close mobile menu if open
+          document.getElementById('mobileMenu').classList.add('hidden');
+        }
+      });
+    });
+
+    // ===== Mobile Menu Toggle =====
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    });
+
+    // ===== Navigation Active State =====
+    const observerOptions = {
+      threshold: 0.3
+    };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+          });
+          const activeLink = document.querySelector(`a[href="#${id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section[id]').forEach(section => {
+      sectionObserver.observe(section);
+    });
+
+    // ===== Section Animation Observer =====
+    const sectionAnimations = {
+      'about': 'slide-from-left',
+      'offering': 'scale-fade-in',
+      'experience': 'flip-in',
+      'projects': 'slide-up',
+      'contact': 'fade-in-up'
+    };
+
+    const animationObserverOptions = {
+      threshold: 0.15,
+      rootMargin: '-50px'
+    };
+
+    const animationObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const sectionId = entry.target.id;
+          const animation = sectionAnimations[sectionId] || 'fade-in-up';
+
+          // Apply animation to section
+          entry.target.classList.add('animated', animation);
+
+          // Apply stagger animation to children
+          const staggerChildren = entry.target.querySelectorAll('.stagger-children > *');
+          staggerChildren.forEach((child, index) => {
+            const delay = index * 0.15;
+            child.style.animationDelay = `${delay}s`;
+          });
+
+          // Observe only once
+          animationObserver.unobserve(entry.target);
+        }
+      });
+    }, animationObserverOptions);
+
+    document.querySelectorAll('section[id]').forEach(section => {
+      animationObserver.observe(section);
+    });
+
+    // ===== Fade In Animation on Scroll =====
+    const fadeInElements = document.querySelectorAll('.fade-in-up, .slide-in-right, .slide-up, .scale-fade-in, .flip-in, .slide-from-left');
+    const elementObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const classList = entry.target.className;
+          let animationName = 'fadeInUp';
+
+          if (classList.includes('fade-in-up')) {
+            animationName = 'fadeInUp';
+          } else if (classList.includes('slide-in-right')) {
+            animationName = 'slideInFromRight';
+          } else if (classList.includes('slide-up')) {
+            animationName = 'slideUp';
+          } else if (classList.includes('scale-fade-in')) {
+            animationName = 'scaleFadeIn';
+          } else if (classList.includes('flip-in')) {
+            animationName = 'flipIn';
+          } else if (classList.includes('slide-from-left')) {
+            animationName = 'slideFromLeft';
+          }
+
+          entry.target.style.animation = `${animationName} 0.8s ease-out forwards`;
+          elementObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeInElements.forEach(el => elementObserver.observe(el));
+
+    // ===== 3D Tilt Effect for Experience Cards (Optional) =====
+    document.querySelectorAll('.experience-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (y - centerY) / 10;
+        const rotateY = (centerX - x) / 10;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+      });
+    });
+
+    // ===== Back to Top Button =====
+    const backToTopBtn = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ===== Email Copy Function =====
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    document.getElementById('emailCopy').addEventListener('click', async () => {
+      const email = 'kjj@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast('Email copied to clipboard! ✓');
+      } catch (err) {
+        showToast('Failed to copy email');
+      }
+    });
+
+    // ===== Contact Form Submission =====
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Get form data
+      const formData = new FormData(e.target);
+      const data = {
+        name: formData.get('name') || e.target.children[0].children[0].value,
+        email: formData.get('email') || e.target.children[0].children[1].value,
+        message: e.target.querySelector('textarea').value,
+        needs: Array.from(e.target.querySelectorAll('input[name="need"]:checked')).map(el => el.value)
+      };
+
+      // Validate form
+      const nameInput = e.target.querySelector('input[type="text"]');
+      const emailInput = e.target.querySelector('input[type="email"]');
+
+      if (!nameInput.value || !emailInput.value) {
+        showToast('Please fill in all required fields');
+        return;
+      }
+
+      showToast('Message sent! I\'ll get back to you soon. ✓');
+      e.target.reset();
+    });
+
+    // ===== Prevent console errors for missing form fields =====
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize any animations
+      const animatedElements = document.querySelectorAll('.fade-in-up, .slide-in-right');
+      animatedElements.forEach(el => {
+        // Animations will trigger on scroll via Intersection Observer
+      });
+    });
+  </script>
+
+</body>
+</html>

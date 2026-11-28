@@ -797,9 +797,6 @@
             </div>
             <div class="project-footer">
               <span class="project-date">2025.03 - 2025.06</span>
-              <a href="#" class="project-link">
-                View Details <i class="fas fa-arrow-right ml-2"></i>
-              </a>
             </div>
           </div>
         </div>
@@ -823,9 +820,6 @@
             </div>
             <div class="project-footer">
               <span class="project-date">2025.07 - 2025.10</span>
-              <a href="#" class="project-link">
-                View Details <i class="fas fa-arrow-right ml-2"></i>
-              </a>
             </div>
           </div>
         </div>
@@ -849,9 +843,6 @@
             </div>
             <div class="project-footer">
               <span class="project-date">2023</span>
-              <a href="#" class="project-link">
-                View Details <i class="fas fa-arrow-right ml-2"></i>
-              </a>
             </div>
           </div>
         </div>
@@ -874,9 +865,6 @@
             </div>
             <div class="project-footer">
               <span class="project-date">2022.10 - 2025.02</span>
-              <a href="#" class="project-link">
-                View Details <i class="fas fa-arrow-right ml-2"></i>
-              </a>
             </div>
           </div>
         </div>
@@ -974,17 +962,11 @@
 
         <!-- Social Links -->
         <div class="flex gap-6">
-          <a href="#" title="LinkedIn" class="text-gray-600 hover:text-black transition-colors text-xl">
-            <i class="fab fa-linkedin"></i>
-          </a>
           <a href="https://github.com/Gros19" title="GitHub" target="_blank" rel="noopener" class="text-gray-600 hover:text-black transition-colors text-xl">
             <i class="fab fa-github"></i>
           </a>
-          <a href="#" title="Twitter" class="text-gray-600 hover:text-black transition-colors text-xl">
-            <i class="fab fa-twitter"></i>
-          </a>
-          <a href="#" title="Instagram" class="text-gray-600 hover:text-black transition-colors text-xl">
-            <i class="fab fa-instagram"></i>
+          <a href="https://x.com/geti00" title="X" target="_blank" rel="noopener" class="text-gray-600 hover:text-black transition-colors text-xl">
+            <i class="fab fa-x-twitter"></i>
           </a>
         </div>
       </div>
@@ -1174,30 +1156,38 @@
       }
     });
 
-    // ===== Contact Form Submission =====
-    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    // ===== Contact Form Submission (opens the visitor's mail app) =====
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Get form data
-      const formData = new FormData(e.target);
-      const data = {
-        name: formData.get('name') || e.target.children[0].children[0].value,
-        email: formData.get('email') || e.target.children[0].children[1].value,
-        message: e.target.querySelector('textarea').value,
-        needs: Array.from(e.target.querySelectorAll('input[name="need"]:checked')).map(el => el.value)
-      };
+      const form = e.target;
+      const nameInput = form.querySelector('input[type="text"]');
+      const emailInput = form.querySelector('input[type="email"]');
+      const messageInput = form.querySelector('textarea');
+      const needs = Array.from(form.querySelectorAll('input[name="need"]:checked')).map(el => el.value);
 
-      // Validate form
-      const nameInput = e.target.querySelector('input[type="text"]');
-      const emailInput = e.target.querySelector('input[type="email"]');
-
-      if (!nameInput.value || !emailInput.value) {
+      if (!nameInput.value.trim() || !emailInput.value.trim()) {
         showToast('Please fill in all required fields');
         return;
       }
+      if (!messageInput.value.trim()) {
+        showToast('Please write a short message');
+        return;
+      }
 
-      showToast('Message sent! I\'ll get back to you soon. ✓');
-      e.target.reset();
+      const body = [
+        `Name: ${nameInput.value.trim()}`,
+        `Email: ${emailInput.value.trim()}`,
+        `Interested in: ${needs.length ? needs.join(', ') : '-'}`,
+        '',
+        messageInput.value.trim()
+      ].join('\n');
+      const href = 'mailto:aiget0924@gmail.com'
+        + '?subject=' + encodeURIComponent(`[Portfolio] Project inquiry from ${nameInput.value.trim()}`)
+        + '&body=' + encodeURIComponent(body);
+
+      showToast('Opening your mail app…');
+      window.location.href = href;
     });
 
     // ===== Prevent console errors for missing form fields =====

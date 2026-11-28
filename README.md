@@ -125,7 +125,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 ```javascript
 // Click email button to copy with toast notification
 document.getElementById('emailCopy').addEventListener('click', async () => {
-  await navigator.clipboard.writeText('kjj@gmail.com');
+  await navigator.clipboard.writeText('aiget0924@gmail.com');
   showToast('Email copied to clipboard! ✓');
 });
 ```
@@ -366,7 +366,7 @@ Specializing in:
 - AI/ML: OpenAI, LangGraph, Langflow, RAG
 - Infrastructure: Docker, Hyper-V, WireGuard VPN, IoT
 
-Email: kjj@gmail.com
+Email: aiget0924@gmail.com
 
 ---
 

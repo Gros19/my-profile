@@ -315,26 +315,32 @@
 
     .case-title {
       @apply text-2xl font-bold text-black leading-snug mb-3;
+      word-break: keep-all;
     }
 
     .case-lead {
       @apply text-gray-600 leading-relaxed mb-6;
+      word-break: keep-all;
     }
 
     .case-metrics {
-      @apply grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6;
+      @apply rounded-2xl border border-gray-100 bg-gray-50 overflow-hidden mb-6;
     }
 
     .case-metric {
-      @apply bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3;
+      @apply flex items-baseline justify-between gap-4 px-4 py-3 border-b border-gray-100;
+    }
+
+    .case-metric:last-child {
+      @apply border-b-0;
     }
 
     .case-metric-label {
-      @apply block text-xs text-gray-500 mb-1;
+      @apply text-xs text-gray-500 flex-shrink-0;
     }
 
     .case-metric-value {
-      @apply block text-lg font-bold text-black leading-tight;
+      @apply text-base font-bold text-black text-right;
     }
 
     .case-metric-from {
@@ -342,7 +348,7 @@
     }
 
     .case-metric-note {
-      @apply block text-xs text-gray-500 mt-1;
+      @apply block text-xs font-normal text-gray-500;
     }
 
     .case-points {
@@ -351,6 +357,7 @@
 
     .case-points li {
       @apply flex gap-3 text-sm text-gray-600 leading-relaxed;
+      word-break: keep-all;
     }
 
     .case-dot {
@@ -946,7 +953,7 @@
 
         <!-- Case Study 1: BRAG -->
         <article class="case-card" role="article">
-          <span class="project-badge">RAG · 검색 정확도</span>
+          <div><span class="project-badge">RAG · 검색 정확도</span></div>
           <p class="case-kicker">Case 01 — 버전 혼재 사내 문서</p>
           <h3 class="case-title">개정된 사내 문서에서 옛 가격표를 답하던 검색</h3>
           <p class="case-lead">
@@ -970,7 +977,6 @@
               <span class="case-metric-value"><span class="case-metric-from">97.2%</span> → 100%</span>
             </div>
           </div>
-
           <ul class="case-points">
             <li><span class="case-dot"></span><span>평범한 코사인 검색은 <strong class="text-black">47.2%</strong> 확률로 옛 버전을 1위로 올렸습니다. 개정 직후 구간만 보면 <strong class="text-black">70.8%</strong>입니다.</span></li>
             <li><span class="case-dot"></span><span>옛 버전을 삭제하면 R@1이 <strong class="text-black">50.0% → 11.1%</strong>로 떨어집니다. 사용자가 옛 용어로 묻기 때문입니다. 해법은 삭제가 아니라 가중입니다.</span></li>
@@ -992,7 +998,7 @@
 
         <!-- Case Study 2: MGMem -->
         <article class="case-card" role="article">
-          <span class="project-badge">AI · 대화 메모리</span>
+          <div><span class="project-badge">AI · 대화 메모리</span></div>
           <p class="case-kicker">Case 02 — 장기 대화 메모리 검색</p>
           <h3 class="case-title">같은 검색이 92.5%와 18.3%를 오가던 대화 메모리</h3>
           <p class="case-lead">
@@ -1012,8 +1018,7 @@
             </div>
             <div class="case-metric">
               <span class="case-metric-label">패러프레이즈형 R@1</span>
-              <span class="case-metric-value">18.3%</span>
-              <span class="case-metric-note">남은 병목</span>
+              <span class="case-metric-value">18.3%<span class="case-metric-note">남은 병목</span></span>
             </div>
           </div>
 

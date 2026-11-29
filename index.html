@@ -303,6 +303,64 @@
       @apply text-sm font-semibold text-black hover:underline transition-colors;
     }
 
+    /* Case Study Card */
+    .case-card {
+      @apply bg-white border border-gray-200 rounded-3xl p-8 flex flex-col;
+      @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 will-change-transform;
+    }
+
+    .case-kicker {
+      @apply text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3;
+    }
+
+    .case-title {
+      @apply text-2xl font-bold text-black leading-snug mb-3;
+    }
+
+    .case-lead {
+      @apply text-gray-600 leading-relaxed mb-6;
+    }
+
+    .case-metrics {
+      @apply grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6;
+    }
+
+    .case-metric {
+      @apply bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3;
+    }
+
+    .case-metric-label {
+      @apply block text-xs text-gray-500 mb-1;
+    }
+
+    .case-metric-value {
+      @apply block text-lg font-bold text-black leading-tight;
+    }
+
+    .case-metric-from {
+      @apply text-gray-400 font-medium;
+    }
+
+    .case-metric-note {
+      @apply block text-xs text-gray-500 mt-1;
+    }
+
+    .case-points {
+      @apply space-y-3 mb-6;
+    }
+
+    .case-points li {
+      @apply flex gap-3 text-sm text-gray-600 leading-relaxed;
+    }
+
+    .case-dot {
+      @apply block w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0;
+    }
+
+    .case-note {
+      @apply text-xs text-gray-500 leading-relaxed mt-10;
+    }
+
     /* Toast Notification */
     .toast {
       @apply fixed bottom-8 left-8 bg-black text-white px-6 py-3 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 z-50;
@@ -451,6 +509,7 @@
         <a href="#offering" class="nav-link">Offering</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
+        <a href="#cases" class="nav-link">Cases</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
 
@@ -468,6 +527,7 @@
         <a href="#offering" class="text-gray-600 hover:text-black transition">Offering</a>
         <a href="#experience" class="text-gray-600 hover:text-black transition">Experience</a>
         <a href="#projects" class="text-gray-600 hover:text-black transition">Projects</a>
+        <a href="#cases" class="text-gray-600 hover:text-black transition">Cases</a>
         <a href="#contact" class="text-gray-600 hover:text-black transition">Contact</a>
       </div>
     </div>
@@ -539,6 +599,7 @@
         <a href="#offering" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Offering</a>
         <a href="#experience" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Experience</a>
         <a href="#projects" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Projects</a>
+        <a href="#cases" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Cases</a>
         <a href="#contact" class="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors">Contact</a>
       </div>
       <a href="mailto:aiget0924@gmail.com" class="text-sm text-gray-400 hover:text-white transition-colors">
@@ -873,6 +934,117 @@
     </div>
   </section>
 
+  <!-- Case Studies Section -->
+  <section id="cases" class="bg-white" aria-label="Measured Case Studies">
+    <div class="section-container">
+      <h2 class="section-title fade-in-up">Case Studies</h2>
+      <p class="section-subtitle fade-in-up" style="animation-delay: 0.1s;">
+        논문 구조를 직접 다시 구현해 한국어 데이터로 잰 실측 결과
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 stagger-children">
+
+        <!-- Case Study 1: BRAG -->
+        <article class="case-card" role="article">
+          <span class="project-badge">RAG · 검색 정확도</span>
+          <p class="case-kicker">Case 01 — 버전 혼재 사내 문서</p>
+          <h3 class="case-title">개정된 사내 문서에서 옛 가격표를 답하던 검색</h3>
+          <p class="case-lead">
+            사내 문서가 바뀌어도 인덱스에는 옛 버전이 남습니다. 검색은 "지금 쓰는 청크"가 아니라
+            "질문과 비슷한 청크"를 고르기 때문에, 옛 표현이 질문과 더 잘 맞으면 그게 1위로 올라옵니다.
+            Apple BRAG(arXiv 2611.31656)의 청크별 유용도 재순위 구조를 한국어 개정문서 60청크로 직접 구현해
+            재 봤습니다.
+          </p>
+
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-label">R@1 · 새 버전 1위</span>
+              <span class="case-metric-value"><span class="case-metric-from">50.0%</span> → 83.3%</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-label">옛 버전이 1위</span>
+              <span class="case-metric-value"><span class="case-metric-from">47.2%</span> → 0%</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-label">R@5</span>
+              <span class="case-metric-value"><span class="case-metric-from">97.2%</span> → 100%</span>
+            </div>
+          </div>
+
+          <ul class="case-points">
+            <li><span class="case-dot"></span><span>평범한 코사인 검색은 <strong class="text-black">47.2%</strong> 확률로 옛 버전을 1위로 올렸습니다. 개정 직후 구간만 보면 <strong class="text-black">70.8%</strong>입니다.</span></li>
+            <li><span class="case-dot"></span><span>옛 버전을 삭제하면 R@1이 <strong class="text-black">50.0% → 11.1%</strong>로 떨어집니다. 사용자가 옛 용어로 묻기 때문입니다. 해법은 삭제가 아니라 가중입니다.</span></li>
+            <li><span class="case-dot"></span><span>청크마다 스칼라 두 개(e, n)만 들고 가는 필터로 <strong class="text-black">R@1 83.3%</strong>, 옛 버전 1위 <strong class="text-black">0%</strong>. 학습도 외부 API도 쓰지 않았습니다.</span></li>
+          </ul>
+
+          <div class="project-tech-tags">
+            <span>RAG</span>
+            <span>BRAG</span>
+            <span>e5-small int8</span>
+            <span>Python</span>
+          </div>
+
+          <div class="project-footer">
+            <span class="project-date">2026.11 · 60청크 · 2 vCPU / GPU 없음</span>
+            <a class="project-link" href="https://aiget.gumroad.com/l/rag-brag-starter-bundle" target="_blank" rel="noopener">무료 샘플·코드 →</a>
+          </div>
+        </article>
+
+        <!-- Case Study 2: MGMem -->
+        <article class="case-card" role="article">
+          <span class="project-badge">AI · 대화 메모리</span>
+          <p class="case-kicker">Case 02 — 장기 대화 메모리 검색</p>
+          <h3 class="case-title">같은 검색이 92.5%와 18.3%를 오가던 대화 메모리</h3>
+          <p class="case-lead">
+            장기 대화 메모리 검색 구조(MGMem, arXiv 2611.33174)를 합성 한국어 대화 240세션 · 1,200발화로
+            검증했습니다. 질문 유형을 나누지 않고 말하는 "정확도"는 같은 시스템에서도 92.5%와 18.3%를
+            오갑니다. 유형별로 재 봐야 병목이 보입니다.
+          </p>
+
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric-label">R@1 · 세션 검색</span>
+              <span class="case-metric-value"><span class="case-metric-from">55.4%</span> → 65.4%</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-label">R@5</span>
+              <span class="case-metric-value"><span class="case-metric-from">66.2%</span> → 83.3%</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric-label">패러프레이즈형 R@1</span>
+              <span class="case-metric-value">18.3%</span>
+              <span class="case-metric-note">남은 병목</span>
+            </div>
+          </div>
+
+          <ul class="case-points">
+            <li><span class="case-dot"></span><span>발화 단위 밀집검색 <strong class="text-black">55.4%</strong> → 언급 그래프를 붙인 결정적 후보 <strong class="text-black">65.4%</strong>, R@5는 66.2% → 83.3%.</span></li>
+            <li><span class="case-dot"></span><span>생성 호출 <strong class="text-black">0회</strong>. 임베딩·BM25·그래프만으로 재서 답변 비용과 지연을 늘리지 않았습니다.</span></li>
+            <li><span class="case-dot"></span><span>고유명사형 <strong class="text-black">92.5%</strong> vs 패러프레이즈형 <strong class="text-black">18.3%</strong>. 후보를 넓히는 브리지는 이름형 질문을 깎아 전체를 떨어뜨렸습니다.</span></li>
+          </ul>
+
+          <div class="project-tech-tags">
+            <span>MGMem</span>
+            <span>BM25</span>
+            <span>Mention Graph</span>
+            <span>e5-small int8</span>
+          </div>
+
+          <div class="project-footer">
+            <span class="project-date">2026.11 · 240세션 / 1,200발화 · GPU 없음</span>
+            <a class="project-link" href="https://gos19.tistory.com/entry/rag-brag-apple-60chunks" target="_blank" rel="noopener">실측 방식 보기 →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="case-note text-center">
+        모든 수치는 합성 한국어 데이터 · 2 vCPU 환경에서 직접 측정한 값이며, 측정 조건 안에서만 유효합니다.
+        재현 스크립트와 측정표는 요청 시 함께 전달합니다.
+      </p>
+    </div>
+  </section>
+
   <!-- Contact Section -->
   <section id="contact" class="bg-gray-50 border-t border-gray-200">
     <div class="section-container">
@@ -1035,6 +1207,7 @@
       'offering': 'scale-fade-in',
       'experience': 'flip-in',
       'projects': 'slide-up',
+      'cases': 'fade-in-up',
       'contact': 'fade-in-up'
     };
 

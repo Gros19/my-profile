@@ -368,6 +368,18 @@
       @apply text-xs text-gray-500 leading-relaxed mt-10;
     }
 
+    .case-footer {
+      @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4 mt-auto border-t border-gray-100;
+    }
+
+    .case-footer .project-date {
+      @apply text-xs;
+    }
+
+    .case-footer .project-link {
+      @apply whitespace-nowrap;
+    }
+
     /* Toast Notification */
     .toast {
       @apply fixed bottom-8 left-8 bg-black text-white px-6 py-3 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 z-50;
@@ -990,8 +1002,8 @@
             <span>Python</span>
           </div>
 
-          <div class="project-footer">
-            <span class="project-date">2026.11 · 60청크 · 2 vCPU / GPU 없음</span>
+          <div class="case-footer">
+            <span class="project-date">2026.11 · 60청크 · GPU 없이</span>
             <a class="project-link" href="https://aiget.gumroad.com/l/rag-brag-starter-bundle" target="_blank" rel="noopener">무료 샘플·코드 →</a>
           </div>
         </article>
@@ -1035,9 +1047,9 @@
             <span>e5-small int8</span>
           </div>
 
-          <div class="project-footer">
-            <span class="project-date">2026.11 · 240세션 / 1,200발화 · GPU 없음</span>
-            <a class="project-link" href="https://gos19.tistory.com/entry/rag-brag-apple-60chunks" target="_blank" rel="noopener">실측 방식 보기 →</a>
+          <div class="case-footer">
+            <span class="project-date">2026.11 · 240세션 · GPU 없이</span>
+            <a class="project-link" href="#contact">실측 리포트 요청 →</a>
           </div>
         </article>
 

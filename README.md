@@ -38,8 +38,9 @@ A modern, minimal, and professional single-page portfolio website for BK - Full-
    - AI & LLM Integration (White card)
    - Infrastructure (White card)
 6. **Experience** - Timeline of 5 work experiences with company, role, and details
-7. **Contact** - Contact form and direct email link with copy-to-clipboard
-8. **Footer** - Copyright, social links, and build info
+7. **Case Studies** - Two directly measured case cards (version-mixed RAG / long-term dialog memory) with before-after metrics
+8. **Contact** - Contact form and direct email link with copy-to-clipboard
+9. **Footer** - Copyright, social links, and build info
 
 ## 🚀 Quick Start
 

@@ -48,7 +48,7 @@ A modern, minimal, and professional single-page portfolio website for BK - Full-
 
 ```bash
 # Navigate to project directory
-cd /Users/seoyoung/workspase/my-profile-site
+cd my-profile
 
 # Option 1: Python (Python 3.x installed)
 python3 -m http.server 8000

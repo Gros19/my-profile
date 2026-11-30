@@ -351,6 +351,29 @@
       @apply block text-xs font-normal text-gray-500;
     }
 
+    /* Measurement environment & variance from the paper */
+    .case-env {
+      @apply rounded-2xl border border-gray-200 bg-white px-4 py-4 mb-6;
+      word-break: keep-all;
+    }
+
+    .case-env-title {
+      @apply text-xs font-bold tracking-wide text-black mb-2.5;
+    }
+
+    .case-env-list {
+      @apply space-y-1.5;
+    }
+
+    .case-env-list li {
+      @apply flex gap-2 text-xs text-gray-600 leading-relaxed;
+    }
+
+    .case-env-key {
+      @apply flex-shrink-0 font-semibold text-gray-500;
+      min-width: 4.6rem;
+    }
+
     .case-points {
       @apply space-y-3 mb-6;
     }
@@ -997,6 +1020,18 @@
               <span class="case-metric-value"><span class="case-metric-from">97.2%</span> → 100%</span>
             </div>
           </div>
+
+          <div class="case-env">
+            <p class="case-env-title">📌 실측 환경 · 논문과의 변인 차이</p>
+            <ul class="case-env-list">
+              <li><span class="case-env-key">데이터</span><span>합성 한국어 개정문서 12종×3버전 36청크 + 무관 24청크 = 60청크 · 질의 24+36</span></li>
+              <li><span class="case-env-key">임베딩·장비</span><span>e5-small int8 · Linux 2 vCPU/2GB · GPU 없음 · 피크 RSS 494MB</span></li>
+              <li><span class="case-env-key">평가 지표</span><span>검색 R@1·R@5·stale@1만 (리더 LLM 없음)</span></li>
+              <li><span class="case-env-key">논문 원 실험</span><span>영어 공개 벤치마크(LongMemEval-M 301문항·PersonaMem-v2 3,288질의)와 20,640청크 개인 메모리 · LLM 판정 정답률 · 44일 라벨 시뮬레이션</span></li>
+              <li><span class="case-env-key">튜닝</span><span>ψ·h·ē·e₀ 108조합을 같은 데이터로 선택 → 홀드아웃 분리 없음</span></li>
+            </ul>
+          </div>
+
           <ul class="case-points">
             <li><span class="case-dot"></span><span>평범한 코사인 검색은 <strong class="text-black">47.2%</strong> 확률로 옛 버전을 1위로 올렸습니다. 개정 직후 구간만 보면 <strong class="text-black">70.8%</strong>입니다.</span></li>
             <li><span class="case-dot"></span><span>옛 버전을 삭제하면 R@1이 <strong class="text-black">50.0% → 11.1%</strong>로 떨어집니다. 사용자가 옛 용어로 묻기 때문입니다. 해법은 삭제가 아니라 가중입니다.</span></li>
@@ -1042,6 +1077,17 @@
             </div>
           </div>
 
+          <div class="case-env">
+            <p class="case-env-title">📌 실측 환경 · 논문과의 변인 차이</p>
+            <ul class="case-env-list">
+              <li><span class="case-env-key">데이터</span><span>합성 한국어 240세션·1,200발화·질문 240 (수기 14세션·84발화·23질문 별도)</span></li>
+              <li><span class="case-env-key">임베딩·장비</span><span>e5-small int8 + 표면 정규화(의존 파서 없음) · Linux 2 vCPU/2GB · 그래프 387노드·11,347엣지 0.75초</span></li>
+              <li><span class="case-env-key">평가 지표</span><span>세션 단위 R@1·R@5·MRR만 (리더 LLM 없음)</span></li>
+              <li><span class="case-env-key">논문 원 실험</span><span>영어 LoCoMo 1,540문항·LongMemEval-S 500문항 · spaCy en_core_web_trf + all-MiniLM-L6-v2 · GPT-4o-mini 리더 판정 75.89%</span></li>
+              <li><span class="case-env-key">코드·설정</span><span>리포에 LICENSE 없음 → 코드 미사용, 논문 구조만 재구현 · 점수 가중 0.3/0.2는 자체 선택</span></li>
+            </ul>
+          </div>
+
           <ul class="case-points">
             <li><span class="case-dot"></span><span>발화 단위 밀집검색 <strong class="text-black">55.4%</strong> → 언급 그래프를 붙인 결정적 후보 <strong class="text-black">65.4%</strong>, R@5는 66.2% → 83.3%.</span></li>
             <li><span class="case-dot"></span><span>생성 호출 <strong class="text-black">0회</strong>. 임베딩·BM25·그래프만으로 재서 답변 비용과 지연을 늘리지 않았습니다.</span></li>
@@ -1057,7 +1103,7 @@
 
           <div class="case-footer">
             <span class="project-date">2026.11 · 240세션 · GPU 없이</span>
-            <a class="project-link" href="#contact">실측 리포트 요청 →</a>
+            <a class="project-link" href="https://gos19.tistory.com/entry/%EA%B0%99%EC%9D%80-RAG%EA%B0%80-925%EC%99%80-183%EB%A5%BC-%EC%98%A4%EA%B0%91%EB%8B%88%EB%8B%A4-%E2%80%94-%ED%95%9C%EA%B5%AD%EC%96%B4-%EB%8C%80%ED%99%94-240%EC%84%B8%EC%85%98-%EC%8B%A4%EC%B8%A1" target="_blank" rel="noopener">실측 글 전문 →</a>
           </div>
         </article>
 

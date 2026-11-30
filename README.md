@@ -38,7 +38,7 @@ A modern, minimal, and professional single-page portfolio website for BK - Full-
    - AI & LLM Integration (White card)
    - Infrastructure (White card)
 6. **Experience** - Timeline of 5 work experiences with company, role, and details
-7. **Case Studies** - Two directly measured case cards (version-mixed RAG / long-term dialog memory) with before-after metrics
+7. **Case Studies** - Two directly measured case cards (version-mixed RAG / long-term dialog memory) with before-after metrics and a per-case "실측 환경 · 논문과의 변인 차이" box (data, embeddings, hardware, metric, what differs from the paper's original experiment)
 8. **Contact** - Contact form and direct email link with copy-to-clipboard
 9. **Footer** - Copyright, social links, and build info
 
